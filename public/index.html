@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEase — Smart Parking Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-topbar">
+      <div class="brand-lockup">
+        <div class="brand-icon">P</div>
+        <div>
+          <div class="brand-title">ParkEase</div>
+          <div class="brand-sub">SMART PARKING</div>
+        </div>
+      </div>
+      <button id="auth-theme-toggle" class="icon-pill-btn" type="button" title="Toggle Light/Dark Theme">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+
+    <div class="auth-wrapper">
+      <div class="auth-promo">
+        <div class="promo-badge">LIVE PARKING PLATFORM</div>
+        <h1>Smart parking operations, unified for admins &amp; drivers.</h1>
+        <p>
+          Real-time 24-slot tracking, automated hourly billing, instant downloadable PDF receipts,
+          and strict role-based workspace access.
+        </p>
+        <div class="promo-features">
+          <div class="promo-feat">
+            <span class="promo-dot blue"></span>
+            <div>
+              <strong>Separate Admin &amp; Customer Portals</strong>
+              <span>Dedicated dashboards with role-based permissions</span>
+            </div>
+          </div>
+          <div class="promo-feat">
+            <span class="promo-dot green"></span>
+            <div>
+              <strong>Automatic Fee Calculation &amp; Checkout</strong>
+              <span>Live hourly metering with instant checkout settlement</span>
+            </div>
+          </div>
+          <div class="promo-feat">
+            <span class="promo-dot purple"></span>
+            <div>
+              <strong>Individual Vehicle PDF Receipts</strong>
+              <span>Download or print itemized receipts anytime from history</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="customer-login" role="tab">Customer Login</button>
+          <button class="auth-tab" data-auth-tab="customer-register" role="tab">Register</button>
+          <button class="auth-tab admin-tab" data-auth-tab="admin-login" role="tab">Admin Login</button>
+        </div>
+
+        <!-- Customer Login Form -->
+        <form id="form-customer-login" class="auth-form" autocomplete="on">
+          <div class="auth-form-header">
+            <span class="role-chip customer">Customer Portal</span>
+            <h2>Welcome back</h2>
+            <p>Sign in to reserve slots, view your active vehicles, and download parking receipts.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-login-email">Email address</label>
+            <input type="email" id="cust-login-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="cust-login-password">Password</label>
+            <input type="password" id="cust-login-password" required placeholder="Enter your password" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign in as Customer →</button>
+
+          <div class="demo-box">
+            <div>
+              <strong>Demo Customer:</strong> <code>rakesh@example.com</code> / <code>customer123</code>
+            </div>
+            <button type="button" class="btn-link" id="fill-demo-customer">Auto-fill</button>
+          </div>
+        </form>
+
+        <!-- Customer Register Form -->
+        <form id="form-customer-register" class="auth-form hidden" autocomplete="on">
+          <div class="auth-form-header">
+            <span class="role-chip customer">New Account</span>
+            <h2>Create customer account</h2>
+            <p>Register once to track your personal parking history and instant receipts.</p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-name">Full name</label>
+              <input type="text" id="reg-name" required placeholder="e.g. Aarav Verma" />
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Mobile number</label>
+              <input type="tel" id="reg-phone" required placeholder="10-digit mobile" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-email">Email address</label>
+              <input type="email" id="reg-email" required placeholder="aarav@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="reg-plate">Default vehicle no. (optional)</label>
+              <input type="text" id="reg-plate" placeholder="e.g. UP70AB1234" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" required minlength="6" placeholder="Min. 6 characters" />
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm">Confirm password</label>
+              <input type="password" id="reg-confirm" required minlength="6" placeholder="Re-enter password" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Customer Account →</button>
+        </form>
+
+        <!-- Administrator Login Form -->
+        <form id="form-admin-login" class="auth-form hidden" autocomplete="on">
+          <div class="auth-form-header">
+            <span class="role-chip admin">Administrator Access</span>
+            <h2>Admin sign in</h2>
+            <p>Authorized facility operators only. Manage all slots, billing rates, and analytics.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="admin-login-email">Administrator email</label>
+            <input type="email" id="admin-login-email" required placeholder="admin@parkease.com" />
+          </div>
+          <div class="form-group">
+            <label for="admin-login-password">Password</label>
+            <input type="password" id="admin-login-password" required placeholder="Enter admin password" />
+          </div>
+
+          <button type="submit" class="btn btn-admin btn-block">Sign in to Admin Console →</button>
+
+          <div class="demo-box">
+            <div>
+              <strong>Demo Admin:</strong> <code>admin@parkease.com</code> / <code>admin123</code>
+            </div>
+            <button type="button" class="btn-link" id="fill-demo-admin">Auto-fill</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Scrollable Dark Sidebar (Matches ParkEase UI) -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-icon">P</div>
+          <div>
+            <div class="brand-title">ParkEase</div>
+            <div class="brand-sub">SMART PARKING</div>
+          </div>
+          <button id="sidebar-close-btn" class="sidebar-close-btn" type="button" aria-label="Close menu">✕</button>
+        </div>
+
+        <div class="sidebar-section-label">WORKSPACE</div>
+        <nav id="sidebar-nav" class="sidebar-nav">
+          <!-- Dynamically populated according to user role (RBAC) -->
+        </nav>
+
+        <div class="sidebar-section-label sidebar-prefs-label">PREFERENCES</div>
+        <div class="sidebar-quick-controls">
+          <button id="sidebar-theme-btn" class="sidebar-mini-btn" type="button">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Dark theme</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-card-title">Need a hand?</div>
+          <p class="help-card-text">Manage your parking facility with ease.</p>
+          <button type="button" id="open-quick-guide" class="help-card-link">Quick guide ↗</button>
+        </div>
+
+        <div class="sidebar-profile">
+          <div id="sidebar-avatar" class="profile-avatar">A</div>
+          <div class="profile-meta">
+            <div id="sidebar-user-name" class="profile-name">Administrator</div>
+            <div id="sidebar-user-role" class="profile-role">Admin Access</div>
+          </div>
+          <button id="logout-btn" class="logout-icon-btn" type="button" title="Sign out" aria-label="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <div id="topbar-date" class="topbar-date">THURSDAY, 26 NOVEMBER 2026</div>
+            <h1 id="topbar-title" class="topbar-title">Good evening, Admin ✦</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-pill" title="Backend connection status">
+            <span class="live-dot"></span>
+            <span id="system-status-text">System live</span>
+          </div>
+          <span id="topbar-role-badge" class="role-chip admin">Admin</span>
+          <button id="topbar-theme-toggle" class="icon-circle-btn" type="button" title="Switch Light / Dark Theme" aria-label="Toggle Theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+          <button id="btn-new-entry" class="btn btn-primary" type="button">
+            <span>+</span>
+            <span id="btn-new-entry-label">New vehicle entry</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <main id="page-content" class="page-content">
+        <!-- Rendered dynamically per active route -->
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>© 2026 <span id="footer-facility-name">ParkEase</span> · Vehicle Parking Management System</div>
+        <div>Built for smarter parking operations</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. New Vehicle Entry Modal -->
+  <div id="modal-entry" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-entry-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">NEW PARKING SESSION</div>
+          <h2 id="modal-entry-title">Vehicle entry</h2>
+          <p class="modal-subtitle">Enter vehicle details to assign a parking space.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-entry" aria-label="Close">✕</button>
+      </div>
+
+      <form id="form-vehicle-entry" class="modal-body">
+        <div class="form-group">
+          <label for="entry-plate">Vehicle registration number</label>
+          <input type="text" id="entry-plate" required placeholder="e.g. UP 70 AB 1234" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="entry-owner">Owner name</label>
+            <input type="text" id="entry-owner" required placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label for="entry-contact">Contact number</label>
+            <input type="tel" id="entry-contact" required placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="entry-type">Vehicle type</label>
+            <select id="entry-type">
+              <option value="Car">Car</option>
+              <option value="EV / Electric">EV / Electric</option>
+              <option value="SUV / Van">SUV / Van</option>
+              <option value="Motorcycle">Motorcycle / Two-Wheeler</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="entry-slot">Parking slot</label>
+            <select id="entry-slot" required></select>
+          </div>
+        </div>
+
+        <div id="entry-customer-email-wrap" class="form-group hidden">
+          <label for="entry-customer-email">Link to customer email (optional — Admin only)</label>
+          <input type="email" id="entry-customer-email" placeholder="customer@example.com (auto-matches phone/plate too)" />
+        </div>
+
+        <div class="rate-info-bar">
+          <span>Hourly rate</span>
+          <strong id="entry-hourly-rate">₹30 / hour</strong>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-entry">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm vehicle entry →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Automatic Fee Calculation & Checkout Modal -->
+  <div id="modal-checkout" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-checkout-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">AUTOMATIC BILLING &amp; CHECKOUT</div>
+          <h2 id="modal-checkout-title">Checkout vehicle</h2>
+          <p class="modal-subtitle">Review calculated duration and parking charges before settling.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-checkout" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body" id="checkout-details-body">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Individual Vehicle Receipt Modal -->
+  <div id="modal-receipt" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-receipt-title">
+    <div class="modal-card modal-receipt-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">PARKING RECEIPT</div>
+          <h2 id="modal-receipt-title">Official Payment Receipt</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-receipt" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="receipt-preview" class="receipt-paper">
+          <!-- Filled dynamically -->
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-print-receipt">🖨 Print</button>
+          <button type="button" class="btn btn-primary" id="btn-download-pdf">⬇ Download PDF Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Quick Guide Modal -->
+  <div id="modal-guide" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-guide-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">HELP CENTER</div>
+          <h2 id="modal-guide-title">ParkEase Quick Guide</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-guide" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="quick-guide-body">
+        <!-- Populated based on role -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/pdf-receipt.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+{
+  "secret": "b00e8530c13fe90529a669adde9efe351317a2b1619597a2f69b1bbfae6dd4e1",
+  "settings": {
+    "facilityName": "ParkEase Central",
+    "hourlyRate": 30,
+    "currency": "₹",
+    "address": "Zone A, Smart Parking Plaza, Civil Lines"
+  },
+  "users": [
+    {
+      "id": "usr-admin-01",
+      "name": "Admin",
+      "email": "admin@parkease.com",
+      "phone": "9000000001",
+      "role": "admin",
+      "defaultPlate": "",
+      "passwordHash": "68323832064850eea604b6c65ce5437a:0ee5948a2024d746d03cace25aaed4f87e4fa8c536ef97995cba71a95d334af4fe2d40d40a02ef1d7a8edd6898eef1de2d8fe4c2b63a9c4e27bd183f1088a801",
+      "createdAt": "2026-10-27T07:03:59.749Z"
+    },
+    {
+      "id": "usr-cust-01",
+      "name": "Rakesh Kumar",
+      "email": "rakesh@example.com",
+      "phone": "9876543210",
+      "role": "customer",
+      "defaultPlate": "UP65AR9512",
+      "passwordHash": "c892757aae086709dcce2d345619b579:3f8ff86936ad6b0f7a7a1f9f498fd516e2b44f46aadb52e49d9ee1711d196bafcbc260dfa15d13a978e337d98cf2e71ded24da79b36cd0e0ef7b5c1ff6aca91c",
+      "createdAt": "2026-11-11T07:03:59.749Z"
+    },
+    {
+      "id": "usr-cust-02",
+      "name": "Priya Sharma",
+      "email": "priya@example.com",
+      "phone": "9811223344",
+      "role": "customer",
+      "defaultPlate": "UP70AB1234",
+      "passwordHash": "99b42330f9bec685a6c7b061c8fc0fba:e625805b7b2127e2a92a9f164250cd4e7f132e744e520f120431c09f88719d085beedf155694b6fd2e1bd33774ed0a908ebf07fb54a6a6ec84733b72ceb4b6a6",
+      "createdAt": "2026-11-16T07:03:59.749Z"
+    },
+    {
+      "id": "usr-mwxxf219-0154",
+      "name": "Kamal Kumar",
+      "email": "kamal21@gmail.com",
+      "phone": "9678451245",
+      "role": "customer",
+      "defaultPlate": "UP70AR2312",
+      "passwordHash": "3ec1c23bf435e40276349889e2a03dea:ef0e1c647cc2187658e940f2a97026ffc5cda48f175f42902c98d4131566fd2f971023e03adaa8053510d340eebf41e0eee9346ec9b55fd2612cf38c4fde1f63",
+      "createdAt": "2026-11-26T19:09:18.514Z"
+    }
+  ],
+  "slots": [
+    {
+      "id": "A01",
+      "zone": "Zone A",
+      "category": "ev",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A02",
+      "zone": "Zone A",
+      "category": "ev",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A03",
+      "zone": "Zone A",
+      "category": "ev",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A04",
+      "zone": "Zone A",
+      "category": "ev",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A05",
+      "zone": "Zone A",
+      "category": "reserved",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A06",
+      "zone": "Zone A",
+      "category": "reserved",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A07",
+      "zone": "Zone A",
+      "category": "reserved",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A08",
+      "zone": "Zone A",
+      "category": "reserved",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A09",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A10",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A11",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A12",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A13",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A14",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A15",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A16",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A17",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A18",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A19",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A20",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A21",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A22",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A23",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    },
+    {
+      "id": "A24",
+      "zone": "Zone A",
+      "category": "standard",
+      "status": "available",
+      "vehicleId": null
+    }
+  ],
+  "activeVehicles": [],
+  "transactions": [
+    {
+      "id": "txn-mwymhehc",
+      "receiptNo": "PE-20261127-1005",
+      "vehicleNumber": "UP70AR2312",
+      "ownerName": "KAMAL KUMAR",
+      "contact": "9678451245",
+      "vehicleType": "Car",
+      "slotId": "A01",
+      "userId": "usr-mwxxf219-0154",
+      "entryTime": "2026-11-26T19:10:34.547Z",
+      "exitTime": "2026-11-27T06:50:58.319Z",
+      "durationMinutes": 700,
+      "billableHours": 12,
+      "hourlyRate": 30,
+      "feePaid": 360,
+      "facilityName": "ParkEase Central"
+    },
+    {
+      "id": "txn-mwxxbqn6",
+      "receiptNo": "PE-20261127-1004",
+      "vehicleNumber": "UP63AP0001",
+      "ownerName": "UJJWAL",
+      "contact": "9425781203",
+      "vehicleType": "Motorcycle",
+      "slotId": "A10",
+      "userId": "walk-in",
+      "entryTime": "2026-11-26T10:09:18.555Z",
+      "exitTime": "2026-11-26T19:06:43.746Z",
+      "durationMinutes": 537,
+      "billableHours": 9,
+      "hourlyRate": 30,
+      "feePaid": 270,
+      "facilityName": "ParkEase Central"
+    },
+    {
+      "id": "txn-mwxe21u1",
+      "receiptNo": "PE-20261126-1003",
+      "vehicleNumber": "UP63AP0001",
+      "ownerName": "AMIT SINGH",
+      "contact": "9654852645",
+      "vehicleType": "SUV / Van",
+      "slotId": "A05",
+      "userId": "walk-in",
+      "entryTime": "2026-11-26T07:13:39.591Z",
+      "exitTime": "2026-11-26T10:07:18.985Z",
+      "durationMinutes": 174,
+      "billableHours": 3,
+      "hourlyRate": 30,
+      "feePaid": 90,
+      "facilityName": "ParkEase Central"
+    },
+    {
+      "id": "txn-1001",
+      "receiptNo": "PE-2026-1001",
+      "vehicleNumber": "UP65AR9512",
+      "ownerName": "RAKESH KUMAR",
+      "contact": "9876543210",
+      "vehicleType": "Car",
+      "slotId": "A12",
+      "userId": "usr-cust-01",
+      "entryTime": "2026-11-25T06:03:59.749Z",
+      "exitTime": "2026-11-25T07:03:59.749Z",
+      "durationMinutes": 60,
+      "billableHours": 1,
+      "hourlyRate": 30,
+      "feePaid": 30,
+      "facilityName": "ParkEase Central"
+    },
+    {
+      "id": "txn-1002",
+      "receiptNo": "PE-2026-1002",
+      "vehicleNumber": "UP70AB1234",
+      "ownerName": "PRIYA SHARMA",
+      "contact": "9811223344",
+      "vehicleType": "EV / Electric",
+      "slotId": "A02",
+      "userId": "usr-cust-02",
+      "entryTime": "2026-11-24T05:03:59.749Z",
+      "exitTime": "2026-11-24T07:03:59.749Z",
+      "durationMinutes": 112,
+      "billableHours": 2,
+      "hourlyRate": 30,
+      "feePaid": 60,
+      "facilityName": "ParkEase Central"
+    }
+  ]
+}

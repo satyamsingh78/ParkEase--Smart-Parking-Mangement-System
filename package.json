@@ -1,0 +1,14 @@
+{
+  "name": "parkease-smart-parking",
+  "version": "2.0.0",
+  "description": "ParkEase Smart Parking Management System \u2014 Role-Based Access, Customer Portal, Automatic Fee Calculation, PDF Receipts, Light/Dark Themes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
